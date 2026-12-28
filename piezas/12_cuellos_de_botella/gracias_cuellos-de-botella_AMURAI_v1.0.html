@@ -99,6 +99,14 @@ p a:not(.btn),li a:not(.btn){color:inherit;font-weight:600;text-decoration:under
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
 /* logotipo: nunca deformado */
 header img[src*="amurai-logo"],footer img[src*="amurai-logo"],.logo img{width:auto!important;max-width:none}
+
+/* REVISION TECNICA 2026-12-28 · Android, Apple y ordenador */
+a:focus-visible{outline:3px solid #191919;outline-offset:3px;border-radius:6px}
+footer a:focus-visible{outline-color:#F0C31A}
+header .bar>a:first-child{display:inline-flex;align-items:center;min-height:44px}
+footer .legal-nav a{padding:13px 4px;min-height:44px}
+.card p,.card li{text-wrap:pretty}
+.btn:focus-visible{border-radius:999px}
 </style>
 
 <!-- AMURAI · HUECO PARA LA AGENCIA: aquí se inyectan el script del banner de cookies (con RECHAZAR TODO) y la analítica (solo tras consentimiento). No mover el resto del <head>. -->

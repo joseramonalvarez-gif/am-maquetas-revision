@@ -99,6 +99,26 @@ p a:not(.btn),li a:not(.btn){color:inherit;font-weight:600;text-decoration:under
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
 /* logotipo: nunca deformado */
 header img[src*="amurai-logo"],footer img[src*="amurai-logo"],.logo img{width:auto!important;max-width:none}
+
+/* REVISION TECNICA 2026-12-28 · Android, Apple y ordenador */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #191919;outline-offset:3px;border-radius:6px}
+footer a:focus-visible{outline-color:#F0C31A}
+.btn:focus-visible{border-radius:999px}
+input[type=email]{border-color:rgba(25,25,25,.5)}
+.chk input[type=checkbox]{width:24px;height:24px;margin:0}
+.capa1 .chk,.club .chk{align-items:flex-start;padding:10px 0;margin:0!important;min-height:44px;cursor:pointer}
+.club{padding:4px 14px 6px}
+.club .ver{margin-left:34px}.club .ver summary{margin-left:0!important}
+.club .ver details:not([open])>.full,.ver:not([open])>.full{display:none}
+.ver summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--ink);font-weight:700;font-size:.8rem;list-style:none}
+.ver summary::-webkit-details-marker{display:none}
+.ver summary::after{content:"\00a0▾"}.ver[open] summary::after{content:"\00a0▴"}
+.capa1 details.info summary{display:block;padding:12px 0;line-height:20px}
+.capa1 details.info summary::after{content:"\00a0▾"}.capa1 details.info[open] summary::after{content:"\00a0▴"}
+.card p,.note,.quien,.txt{text-wrap:pretty}
+header .bar>a:first-child{display:inline-flex;align-items:center;min-height:44px}
+footer .legal-nav a{padding:13px 4px;min-height:44px}
+@media(max-width:480px){.capa1 table,.capa1 tbody,.capa1 tr,.capa1 th,.capa1 td{display:block;width:auto}.capa1 td{padding-bottom:8px}}
 </style>
 
 <!-- AMURAI · HUECO PARA LA AGENCIA: aquí se inyectan el script del banner de cookies (con RECHAZAR TODO) y la analítica (solo tras consentimiento). No mover el resto del <head>. -->
@@ -190,8 +210,8 @@ header img[src*="amurai-logo"],footer img[src*="amurai-logo"],.logo img{width:au
       </div>
 
       <div class="club">
-        <label class="chk" style="margin:0"><input type="checkbox" name="consent_club"><span class="txt">SÍ quiero recibir cada día la lección del CLUB AMURAI y sus comunicaciones comerciales. <i>(opcional)</i>
-          <details><summary>Ver texto completo</summary>
+        <label class="chk" style="margin:0"><input type="checkbox" name="consent_club"><span class="txt">SÍ quiero recibir cada día la lección del CLUB AMURAI y sus comunicaciones comerciales. <i>(opcional)</i></span></label>
+        <details class="ver"><summary>Ver texto completo</summary>
             <div class="full">
               <p><b>SI quiero recibir comunicaciones comerciales.</b></p>
               <p>De conformidad con la normativa vigente y aplicable en protección de datos de carácter personal, le informamos que sus datos serán incorporados al sistema de tratamiento titularidad de NEVADA &amp; AMURAI CONSULTORES SL con NIF B56824949 y domicilio social sito en C/ PINTOR MANUEL MALDONADO 34, 18007 GRANADA (GRANADA), y que a continuación se facilita la información de los tratamientos realizados:</p>
@@ -202,7 +222,6 @@ header img[src*="amurai-logo"],footer img[src*="amurai-logo"],.logo img{width:au
               <p>Por último, NEVADA &amp; AMURAI CONSULTORES SL informa que con la aceptación de la información en protección de datos otorga el consentimiento explícito para el tratamiento de los datos de las finalidades mencionadas anteriormente.</p>
             </div>
           </details>
-        </span></label>
       </div>
 
       <div class="quien"><b>Quién te cobra.</b> El pago se hace en una página segura de Stripe. Lo procesa <b>NEVADA &amp; AMURAI CONSULTORES SL</b>, la sociedad de AMURAI: ese es el nombre que verás en la página de pago, en el recibo y en tu extracto.</div>
@@ -224,7 +243,7 @@ header img[src*="amurai-logo"],footer img[src*="amurai-logo"],.logo img{width:au
 <script>
 
   var PRODUCTOS = {
-    cuellos: { nombre: 'Masterclass de Cuellos de Botella · grabada', incluye: 'Masterclass de más de dos horas · documento en PDF · un año de acceso · un mes de soporte por correo.',
+    cuellos: { nombre: 'Masterclass de Cuellos de Botella · grabada', incluye: 'Masterclass de más de dos horas · documento en PDF · un año de acceso · un mes de soporte por correo.',
       entrega: 'Tras el pago te llega un correo con la información de acceso. Es contenido digital: al pedir el acceso inmediato renuncias al desistimiento.',
       base: 82.64, total: 100, digital: true, volver: 'landing_cuellos-de-botella_AMURAI_v1.0.html#reserva', enlace: 'https://buy.stripe.com/7sY5kCeKo1NMgTSeOD9IQ0e' }
   };
@@ -262,7 +281,7 @@ header img[src*="amurai-logo"],footer img[src*="amurai-logo"],.logo img{width:au
 
 
   document.getElementById('pedido').addEventListener('submit', function(ev){
-    ev.preventDefault(); if(!this.checkValidity()){ this.reportValidity(); return; }
+    ev.preventDefault(); if(!this.checkValidity()){ var falta=this.querySelector('input:invalid'); if(falta) falta.scrollIntoView({block:'center'}); this.reportValidity(); return; }
     var enlace = (ed && EDICIONES[ed] && EDICIONES[ed].enlace) || p.enlace; if(!enlace){ document.getElementById('sin-pago').hidden = false; return; }
     var correo = document.getElementById('correo').value;
     location.href = enlace + (enlace.indexOf('?') > -1 ? '&' : '?') + 'prefilled_email=' + encodeURIComponent(correo) + '&locale=es';
